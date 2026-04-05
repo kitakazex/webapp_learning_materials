@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}メモ一覧{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>新しいメモを登録</h2>
+
+    {% if error_message %}
+        <p class="error-message">{{ error_message }}</p>
+    {% endif %}
+
+    <form action="/create" method="post" class="memo-form">
+        <label for="title">タイトル</label>
+        <input type="text" id="title" name="title" placeholder="例：買い物メモ">
+
+        <label for="content">内容</label>
+        <textarea id="content" name="content" rows="4" placeholder="例：牛乳、卵、パンを買う"></textarea>
+
+        <button type="submit" class="btn btn-primary">登録する</button>
+    </form>
+</section>
+
+<section class="panel">
+    <h2>登録済みメモ一覧</h2>
+
+    {% if memos %}
+        <div class="memo-list">
+            {% for memo in memos %}
+                <article class="memo-card">
+                    <h3>{{ memo.title }}</h3>
+                    <p>{{ memo.content }}</p>
+                    <div class="actions">
+                        <a href="/edit/{{ memo.id }}" class="btn btn-edit">編集</a>
+                        <form action="/delete/{{ memo.id }}" method="post" class="inline-form">
+                            <button type="submit" class="btn btn-delete">削除</button>
+                        </form>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>まだメモがありません。最初の1件を登録してみましょう。</p>
+    {% endif %}
+</section>
+{% endblock %}

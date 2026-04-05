@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}メモ編集{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>メモを編集</h2>
+
+    {% if error_message %}
+        <p class="error-message">{{ error_message }}</p>
+    {% endif %}
+
+    <form action="/update/{{ memo.id }}" method="post" class="memo-form">
+        <label for="title">タイトル</label>
+        <input type="text" id="title" name="title" value="{{ memo.title }}">
+
+        <label for="content">内容</label>
+        <textarea id="content" name="content" rows="5">{{ memo.content }}</textarea>
+
+        <div class="actions">
+            <button type="submit" class="btn btn-primary">更新する</button>
+            <a href="/" class="btn btn-secondary">一覧へ戻る</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

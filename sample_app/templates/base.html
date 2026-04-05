@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Simple Memo App{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <h1><a href="/">かんたんメモアプリ</a></h1>
+            <p>FastAPI・HTML・CSS・SQLite の学習用サンプルです。</p>
+        </header>
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
